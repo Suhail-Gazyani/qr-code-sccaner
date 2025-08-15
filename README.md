@@ -1,0 +1,1 @@
+This project is a web-based QR Code Scanner built using HTML, CSS, and JavaScript with the jsQR library. It accesses the user's camera, scans for QR codes in real-time, and displays the decoded text on the screen.
