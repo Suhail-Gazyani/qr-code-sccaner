@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>QR Code Scanner</title>
+  <style>
+    body{font-family:Arial, sans-serif;text-align:center;margin:20px;}
+    video{width:300px;height:300px;border:1px solid #ccc;}
+  </style>
+</head>
+<body>
+  <h1>QR Code Scanner</h1>
+  <video id="preview"></video>
+  <p id="output"></p>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.js"></script>
+  <script>
+    const video = document.getElementById('preview');
+    const output = document.getElementById('output');
+
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(stream=>{
+      video.srcObject = stream;
+      video.setAttribute("playsinline", true);
+      video.play();
+      requestAnimationFrame(tick);
+    });
+
+    function tick(){
+      if(video.readyState === video.HAVE_ENOUGH_DATA){
+        const canvas = document.createElement('canvas');
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(video,0,0,canvas.width,canvas.height);
+        const imageData = ctx.getImageData(0,0,canvas.width,canvas.height);
+        const code = jsQR(imageData.data, canvas.width, canvas.height);
+        if(code){ output.textContent = code.data; }
+      }
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>
